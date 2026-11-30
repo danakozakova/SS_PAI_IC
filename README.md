@@ -44,6 +44,7 @@
 
 # 11 Téma - úvod do AI:
 - [11_ai_bias_zadanie.html](https://danakozakova.github.io/SS_PAI_IC/11_ai_bias_zadanie.html)
+- [odovzdať odpovede](https://spstv-my.sharepoint.com/:f:/g/personal/dana_kozakova_strednaskolats_sk/IgANIyIHMqN0Rq7PJfJaljhtAUzPaB-kJ8SAvJKvvRlgL6E)
 ------------------
 Formulár pre odkaz na **GITHUB:**
 https://forms.cloud.microsoft/e/TiCGM93Je2
