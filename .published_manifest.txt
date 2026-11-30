@@ -10,3 +10,5 @@
 10_prakticke_ulohy_A_zadanie.ipynb
 10_prakticke_ulohy_B_zadanie.ipynb
 10_prakticke_ulohy_zadanie.ipynb
+11_ai_bias_zadanie.html
+12_uvod_ml_zadanie.html

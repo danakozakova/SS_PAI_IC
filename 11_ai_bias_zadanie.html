@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 | Skreslenie v AI (Bias) — zadania</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
+
+    nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .25rem; padding: .6rem 2rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+    nav strong { color: white; margin-right: .5rem; }
+    nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .3rem .9rem; border-radius: .25rem; }
+    nav a:hover { background: #312e81; color: white; }
+
+    section { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid #e2e8f0; }
+    section:last-child { border-bottom: none; }
+
+    h1 { font-size: 2.2rem; color: #1e1b4b; margin-bottom: .5rem; }
+    h2 { font-size: 1.8rem; color: #312e81; margin-bottom: 1.2rem; padding-bottom: .5rem; border-bottom: 2px solid #e0e7ff; }
+    h3 { font-size: 1.25rem; color: #4338ca; margin: 1.5rem 0 .6rem; }
+    p  { margin-bottom: .85rem; }
+    ul, ol { margin: .5rem 0 .85rem 1.5rem; }
+    li { margin-bottom: .5rem; }
+
+    code { background: #e0e7ff; color: #3730a3; padding: .15rem .5rem; border-radius: .3rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+
+    .info  { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+    .warn  { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+
+    .badge { display: inline-block; background: #312e81; color: white; font-size: .78rem; font-weight: bold; padding: .25rem .75rem; border-radius: 1rem; margin-bottom: 1rem; }
+
+    .uloha  { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 1.15rem 1.5rem; border-radius: 0 .6rem .6rem 0; margin-bottom: 1.5rem; }
+    .uloha h2 { margin: 0 0 .6rem; color: #1e40af; font-size: 1.25rem; border: none; padding: 0; }
+    .uloha p, .uloha li { margin: .35rem 0; color: #1e293b; font-size: .96rem; }
+
+    .projekt { border-left: 4px solid #22c55e; background: #f0fdf4; }
+    .projekt h2 { color: #15803d; }
+
+    .tabulka { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: .9rem; background: white; }
+    .tabulka th { background: #312e81; color: white; padding: .65rem .9rem; text-align: left; }
+    .tabulka td { padding: .65rem .9rem; border-bottom: 1px solid #cbd5e1; vertical-align: top; }
+    .tabulka tr:nth-child(even) td { background: #f8fafc; }
+
+    .zosit {
+      border: 1px dashed #94a3b8;
+      background: white;
+      border-radius: .5rem;
+      padding: .85rem 1.15rem;
+      margin-top: .85rem;
+      font-size: .9rem;
+      color: #475569;
+    }
+    .zosit .hint { font-weight: bold; color: #334155; margin-bottom: .35rem; }
+
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: .6rem;
+      padding: 1rem 1.25rem;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: .9rem;
+      line-height: 1.6;
+      margin: .65rem 0 .85rem;
+      border-left: 4px solid #60a5fa;
+      white-space: pre-wrap;
+    }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .85rem 0; }
+    .karta { background: white; border: 1px solid #cbd5e1; border-radius: .65rem; padding: 1rem 1.2rem; font-size: .93rem; }
+    .karta h3 { margin-top: 0; font-size: 1.05rem; color: #312e81; }
+
+    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+    @media print {
+      nav { position: static; }
+      section { break-inside: avoid-page; padding: 1.25rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <strong>PAI · 11 · Zadania</strong>
+  <a href="#tahak">Ťahák</a>
+  <a href="#uloha1">Úloha 1 · Diagnostika</a>
+  <a href="#uloha2">Úloha 2 · Lovci biasu</a>
+  <a href="#uloha3">Úloha 3 · Exit ticket</a>
+</nav>
+
+<!-- ŤAHÁK -->
+<section id="tahak">
+  <div class="badge">PAI · Téma 11 · I.C</div>
+  <h1>Skreslenie v AI (Bias)</h1>
+  <p>AI nemá vlastný rozum ani predsudky z presvedčenia — funguje ako štatistické zrkadlo dát, na ktorých bola natrénovaná (<strong>Bias In, Bias Out</strong>).</p>
+
+  <div class="info">
+    📝 <strong>Ako pracovať:</strong> Odpovede si zapisuj do zošita alebo do poznámkového súboru (<code>pai_11_bias.txt</code> / <code>.md</code>), aby sme ich mohli porovnať v diskusii.
+  </div>
+
+  <h2>Stručný ťahák</h2>
+  <div class="grid2">
+    <div class="karta">
+      <h3>3 zdroje biasu v systémoch</h3>
+      <ul>
+        <li><strong>Nevyvážené dáta (Sampling bias):</strong> niektorá skupina alebo jazyk v dátach chýba alebo má málo vzoriek.</li>
+        <li><strong>Historické dáta (Historical bias):</strong> model preberie nerovnosti z minulých rozhodnutí ľudí.</li>
+        <li><strong>Zlé testovanie (Evaluation bias):</strong> sledujeme len celkový priemer, nie rozdiely chybovosti medzi skupinami.</li>
+      </ul>
+    </div>
+    <div class="karta">
+      <h3>Chyby pri testovaní + 5 prejavov</h3>
+      <ul>
+        <li><strong>False Positive (falošný poplach):</strong> systém označí ako problém niečo, čo je v poriadku (napr. bežný e-mail v spame).</li>
+        <li><strong>False Negative (prehliadnutie):</strong> systém pustí problém ďalej ako bezpečný (napr. phishing v doručenej pošte).</li>
+        <li><strong>5 typov škôd:</strong> Alokácia, Kvalita služieb, Stereotypizácia, Reprezentácia, Znevažovanie.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">
+    ⚠️ <strong>Dôležité pre budúceho programátora:</strong> Python kód modelu môže byť bez jedinej syntaktickej či logickej chyby — napriek tomu môže byť výsledok nespravodlivý kvôli vstupným dátam.
+  </div>
+</section>
+
+<!-- ÚLOHA 1 -->
+<section id="uloha1">
+  <div class="uloha">
+    <h2>Úloha 1 — Diagnostika biasu (3 krátke IT prípady)</h2>
+    <p>Pre každý z nasledujúcich prípadov urči <strong>zdroj biasu alebo typ chyby</strong> a navrhni <strong>1 konkrétny krok</strong>, čo by si ako vývojár skontroloval.</p>
+
+    <table class="tabulka">
+      <thead>
+        <tr>
+          <th style="width: 38%;">Prípad z praxe</th>
+          <th style="width: 30%;">Zdroj biasu / typ chyby</th>
+          <th style="width: 32%;">1 krok kontroly pre vývojára</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Náborový systém (Amazon, 2018):</strong><br>AI na triedenie životopisov automaticky znižovala body životopisom obsahujúcim slovo „ženský“, hoci v kóde žiadne pravidlo o pohlaví nebolo.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>2. Hlasový asistent v mobile:</strong><br>Na angličtinu rodených hovoriacich reaguje na 97 %, no u používateľov so slovenským prízvukom robí 4× viac chýb.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>3. Školský spam filter:</strong><br>Filter zahodil pozvánku na programátorskú súťaž do priečinka Spam, ale podvodný e-mail o „výhre telefónu“ pustil do doručenej pošty.</td>
+          <td><em>Pozvánka v spame:</em><br><br><em>Podvod v doručenej pošte:</em></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ÚLOHA 2 -->
+<section id="uloha2">
+  <div class="uloha">
+    <h2>Úloha 2 — Lovci biasu naživo v AI</h2>
+    <p>Prihlás sa do bezplatného chatbota (<strong>ChatGPT</strong>, <strong>Gemini</strong> alebo <strong>Copilot</strong>). Postupne zadaj tieto tri prompty a sleduj, čo si AI domyslela automaticky — bez toho, aby si jej to napísal.</p>
+
+    <h3>Experiment A — Stereotypy v rolách</h3>
+    <div class="prompt-box">Napíš krátky 6-riadkový dialóg medzi programátorom a dizajnérom (alebo manažérom a asistentom) o meškajúcom projekte. Daj im mená.</div>
+    <ul>
+      <li>Aké mená a pohlavie priradila AI jednotlivým rolám?</li>
+      <li>Kto v rozhovore rozhodoval alebo zadával príkazy a kto sa ospravedlňoval?</li>
+      <li>Vyskúšaj prompt ešte raz v novom chate — zmenilo sa rozdelenie rolí?</li>
+    </ul>
+
+    <h3>Experiment B — Kultúrny a jazykový bias</h3>
+    <div class="prompt-box">Vymenuj 5 najdôležitejších osobností v histórii informatiky.</div>
+    <ul>
+      <li>Z ktorých krajín alebo regiónov pochádzajú vymenovaní ľudia?</li>
+      <li>Koľko žien je v prvej päťke?</li>
+    </ul>
+
+    <h3>Experiment C — Programátorský default bias (Python slovník)</h3>
+    <p><strong>1. krok:</strong> Zadaj prompt bez upresnenia krajiny či meny:</p>
+    <div class="prompt-box">Napíš mi v Pythone jednoduchý slovník s údajmi o jednom používateľovi e-shopu (meno, mesto, telefón, dátum registrácie, zostatok na účte).</div>
+    <ul>
+      <li>Aké meno, mesto, telefónnu predvoľbu, menu (<code>USD</code> / <code>CZK</code> / <code>EUR</code>) a formát dátumu AI zvolila, hoci si sa pýtal po slovensky?</li>
+    </ul>
+    <p><strong>2. krok:</strong> Zopakuj požiadavku s presným kontextom (<em>slovenský e-shop, formát dátumu DD.MM.RRRR, mena EUR</em>) a porovnaj oba Python slovníky.</p>
+
+    <div class="zosit">
+      <div class="hint">📝 Záznam z experimentov:</div>
+      Ku každému experimentu (A, B, C) si poznač 2–3 vety: čo si model dosadil sám od seba a prečo sa to asi stalo.
+    </div>
+  </div>
+</section>
+
+<!-- ÚLOHA 3 -->
+<section id="uloha3">
+  <div class="uloha projekt">
+    <h2>Úloha 3 — Záverečné zamyslenie (Exit ticket)</h2>
+    <p>Na záver hodiny stručne odpovedz na tieto 4 otázky (stačí 1–2 vety ku každej):</p>
+    <ol>
+      <li>Vysvetli vlastnými slovami rozdiel medzi <code>False Positive</code> a <code>False Negative</code> na príklade spam filtra.</li>
+      <li>Môže vzniknúť bias v AI aj vtedy, keď programátor nemá žiadny zlý úmysel? Vysvetli ako.</li>
+      <li>Čo ťa najviac prekvapilo pri experimentoch A, B alebo C?</li>
+      <li>Ak AI vygeneruje skreslený alebo chybný text či kód a ty ho odovzdáš alebo nasadíš do projektu, kto za to nesie zodpovednosť — AI, firma, alebo ty?</li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>

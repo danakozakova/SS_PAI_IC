@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 | Úvod do strojového učenia (ML) — zadania</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
+
+    nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .25rem; padding: .6rem 2rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+    nav strong { color: white; margin-right: .5rem; }
+    nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .3rem .9rem; border-radius: .25rem; }
+    nav a:hover { background: #312e81; color: white; }
+
+    section { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid #e2e8f0; }
+    section:last-child { border-bottom: none; }
+
+    h1 { font-size: 2.2rem; color: #1e1b4b; margin-bottom: .5rem; }
+    h2 { font-size: 1.8rem; color: #312e81; margin-bottom: 1.2rem; padding-bottom: .5rem; border-bottom: 2px solid #e0e7ff; }
+    h3 { font-size: 1.25rem; color: #4338ca; margin: 1.5rem 0 .6rem; }
+    p  { margin-bottom: .85rem; }
+    ul, ol { margin: .5rem 0 .85rem 1.5rem; }
+    li { margin-bottom: .5rem; }
+
+    code { background: #e0e7ff; color: #3730a3; padding: .15rem .5rem; border-radius: .3rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+    pre  { background: #0f172a; color: #7dd3fc; padding: 1.3rem 1.6rem; border-radius: .75rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .92rem; overflow-x: auto; margin: .8rem 0 1.2rem; line-height: 1.65; white-space: pre-wrap; }
+    pre .cm { color: #64748b; }
+    pre .st { color: #86efac; }
+    pre .kw { color: #c084fc; }
+    pre .fn { color: #fbbf24; }
+
+    .info  { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+    .warn  { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+
+    .badge { display: inline-block; background: #312e81; color: white; font-size: .78rem; font-weight: bold; padding: .25rem .75rem; border-radius: 1rem; margin-bottom: 1rem; }
+
+    .uloha  { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 1.15rem 1.5rem; border-radius: 0 .6rem .6rem 0; margin-bottom: 1.5rem; }
+    .uloha h2 { margin: 0 0 .6rem; color: #1e40af; font-size: 1.25rem; border: none; padding: 0; }
+    .uloha p, .uloha li { margin: .35rem 0; color: #1e293b; font-size: .96rem; }
+
+    .bonus { border-left: 4px solid #a855f7; background: #fdf4ff; }
+    .bonus h2 { color: #7e22ce; }
+
+    .projekt { border-left: 4px solid #22c55e; background: #f0fdf4; }
+    .projekt h2 { color: #15803d; }
+
+    .tabulka { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: .9rem; background: white; }
+    .tabulka th { background: #312e81; color: white; padding: .65rem .9rem; text-align: left; }
+    .tabulka td { padding: .65rem .9rem; border-bottom: 1px solid #cbd5e1; vertical-align: top; }
+    .tabulka tr:nth-child(even) td { background: #f8fafc; }
+
+    .zosit {
+      border: 1px dashed #94a3b8;
+      background: white;
+      border-radius: .5rem;
+      padding: .85rem 1.15rem;
+      margin-top: .85rem;
+      font-size: .9rem;
+      color: #475569;
+    }
+    .zosit .hint { font-weight: bold; color: #334155; margin-bottom: .35rem; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .85rem 0; }
+    .karta { background: white; border: 1px solid #cbd5e1; border-radius: .65rem; padding: 1rem 1.2rem; font-size: .93rem; }
+    .karta h3 { margin-top: 0; font-size: 1.05rem; color: #312e81; }
+
+    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+    @media print {
+      nav { position: static; }
+      section { break-inside: avoid-page; padding: 1.25rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <strong>PAI · 12 · Zadania</strong>
+  <a href="#tahak">Ťahák</a>
+  <a href="#uloha1">Úloha 1 · Vrstvy</a>
+  <a href="#uloha2">Úloha 2 · Kód vs. ML</a>
+  <a href="#uloha3">Úloha 3 · Limity if</a>
+  <a href="#uloha4">Úloha 4 · Experiment</a>
+  <a href="#uloha5">Úloha 5 · Záver</a>
+</nav>
+
+<!-- ŤAHÁK -->
+<section id="tahak">
+  <div class="badge">PAI · Téma 12 · I.C</div>
+  <h1>Úvod do strojového učenia (ML)</h1>
+  <p>V Pythone sme doteraz písali pravidlá ručne. Dnes preskúmame, ako sa počítač učí pravidlá sám z príkladov a kedy má zmysel použiť strojové učenie namiesto bežného kódu.</p>
+
+  <div class="info">
+    📝 <strong>Ako pracovať:</strong> Odpovede si zapisuj do zošita alebo do poznámkového súboru (<code>pai_12_ml.txt</code> / <code>.md</code>).
+  </div>
+
+  <h2>Stručný ťahák</h2>
+  <div class="grid2">
+    <div class="karta">
+      <h3>Vrstvy AI ⊃ ML ⊃ DL</h3>
+      <ul>
+        <li><strong>AI (umelá inteligencia):</strong> všetko, čo rieši úlohu „inteligentne“ (aj cez pevné <code>if</code> pravidlá).</li>
+        <li><strong>ML (strojové učenie):</strong> systém hľadá vzory priamo v dátach bez ručne vypísaných pravidiel.</li>
+        <li><strong>DL (hlboké učenie) a LLM:</strong> viacvrstvové neurónové siete pre obraz, reč a text (ChatGPT, Gemini).</li>
+      </ul>
+    </div>
+    <div class="karta">
+      <h3>Dva prístupy &amp; 3 kroky učenia</h3>
+      <ul>
+        <li><strong>Tradičný program:</strong><br><code>Vstup + Ručné pravidlá → Výstup</code></li>
+        <li><strong>Strojové učenie:</strong><br><code>Vstup + Správne odpovede → Pravidlá (Model)</code></li>
+        <li><strong>3 kroky:</strong> 1. vstupné dáta → 2. tréning (korekcia váh podľa chýb) → 3. inferencia (nové dáta).</li>
+      </ul>
+    </div>
+  </div>
+
+  <pre><span class="cm"># Tradičný program: pravidlo píše programátor</span>
+<span class="kw">def</span> <span class="fn">je_spam</span>(predmet):
+    <span class="kw">if</span> <span class="st">"VYHRAJ"</span> <span class="kw">in</span> predmet:
+        <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="kw">False</span></pre>
+
+  <div class="warn">
+    ⚠️ <strong>Garbage In, Garbage Out (GIGO):</strong> Ak modelu dáme chybné, neúplné alebo nevyvážené dáta, aj najlepší algoritmus vráti chybné alebo skreslené výsledky.
+  </div>
+</section>
+
+<!-- ÚLOHA 1 -->
+<section id="uloha1">
+  <div class="uloha">
+    <h2>Úloha 1 — Zaraď do vrstvy (AI / ML / DL)</h2>
+    <p>Každý z nasledujúcich systémov zaraď do najpresnejšej vrstvy: <strong>klasická AI (pevné pravidlá)</strong>, <strong>ML (strojové učenie)</strong> alebo <strong>DL (hlboké učenie / neurónové siete)</strong>. Pri každom napíš 1 vetu prečo.</p>
+
+    <table class="tabulka">
+      <thead>
+        <tr>
+          <th style="width: 6%;">#</th>
+          <th style="width: 46%;">Systém / aplikácia</th>
+          <th style="width: 20%;">Vrstva (AI / ML / DL)</th>
+          <th style="width: 28%;">Prečo? (1 veta)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Kalkulačka alebo automat na lístky s pevným menu</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Šachový počítač z roku 1990 s ručne naprogramovanými pravidlami ťahov</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>E-mailový spam filter, ktorý sa zlepšuje podľa označených správ</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Odporúčanie videí na YouTube / TikToku podľa histórie sledovania</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Odomykanie telefónu tvárou (FaceID)</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>ChatGPT alebo Gemini (generovanie textu a kódu)</td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ÚLOHA 2 -->
+<section id="uloha2">
+  <div class="uloha">
+    <h2>Úloha 2 — Python kód alebo strojové učenie (ML)?</h2>
+    <p>Pre každú zo 6 úloh rozhodni, či sa na ňu viac hodí <strong>klasický program v Pythone</strong> alebo <strong>strojové učenie (ML)</strong>, a stručne zdôvodni prečo.</p>
+
+    <table class="tabulka">
+      <thead>
+        <tr>
+          <th style="width: 6%;">#</th>
+          <th style="width: 44%;">Úloha</th>
+          <th style="width: 18%;">Kód / ML</th>
+          <th style="width: 32%;">Prečo? (1 veta)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Vypočítať cenu s 23 % DPH zo zadanej ceny.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Rozoznať, či je na fotke z kamery mačka alebo pes.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Zoradiť zoznam mien triedy podľa abecedy.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Označiť prichádzajúce e-maily ako spam alebo bežnú poštu.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Previesť teplotu zo stupňov Celzia (°C) na stupne Fahrenheita (°F).</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Odhadnúť férovú cenu ojazdeného auta z fotiek a popisu.</td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ÚLOHA 3 -->
+<section id="uloha3">
+  <div class="uloha">
+    <h2>Úloha 3 — Limit ručných pravidiel</h2>
+    <p>Pozri si znova funkciu <code>je_spam(predmet)</code> v ťaháku vyššie. Kontroluje iba <code>"VYHRAJ" in predmet</code>.</p>
+    <ol>
+      <li><strong>Oklameš náš kód?</strong> Vymysli <strong>3 rôzne predmety e-mailu</strong>, ktoré sú jasný spam, ale naša funkcia pre ne vráti <code>False</code>.</li>
+      <li><strong>Pravidlá pre obrázok:</strong> Predstav si, že máš napísať funkciu <code>je_macka(fotka)</code> iba pomocou ručných <code>if</code> podmienok (farba pixelov, tvary). Napíš <strong>2 dôvody</strong>, prečo by takéto ručné pravidlá v praxi zlyhali.</li>
+    </ol>
+    <div class="zosit">
+      <div class="hint">📝 Priestor na poznámky:</div>
+      <p>1. Tri predmety e-mailu, ktoré obídu funkciu: a) ____________ &nbsp; b) ____________ &nbsp; c) ____________</p>
+      <p style="margin-bottom:0;">2. Prečo zlyhá ručný <code>if</code> na fotke mačky: 1) ________________________ &nbsp; 2) ________________________</p>
+    </div>
+  </div>
+</section>
+
+<!-- ÚLOHA 4 -->
+<section id="uloha4">
+  <div class="uloha bonus">
+    <h2>Úloha 4 — Natrénuj vlastný model (Google Teachable Machine)</h2>
+    <p>Vyskúšaj si naživo 3 kroky učenia bez programovania a bez prihlásenia — a over si na vlastné oči pravidlo <strong>Garbage In, Garbage Out</strong>:</p>
+    <ol>
+      <li>Otvor <strong>Google Teachable Machine</strong>: <code>teachablemachine.withgoogle.com/train/image</code></li>
+      <li>Použi webkameru (ak ju máš na PC) alebo nahraj obrázky dvoch kategórií (napr. mačky a psy / dva rôzne objekty).</li>
+      <li><strong>Časť A — Vyvážený tréning:</strong> Nahraj približne <strong>15 vzoriek</strong> do <em>Class 1</em> a <strong>15 vzoriek</strong> do <em>Class 2</em> z rôznych uhlov. Klikni na <strong>Train Model</strong> a v paneli <em>Preview</em> otestuj, ako presne model triedy rozpoznáva.</li>
+      <li><strong>Časť B — Skreslený tréning (most k Téme 11):</strong> Urob nový projekt alebo vymaž vzorky. Do <em>Class 1</em> nahraj <strong>20 vzoriek</strong> (z jedného uhla / dobrého svetla) a do <em>Class 2</em> iba <strong>4 vzorky</strong>. Znovu natrénuj model a otestuj nové vstupy z iného uhla či horšieho svetla.</li>
+      <li><strong>Pozorovanie:</strong> Ku ktorej triede sa model prikláňa, keď si nie je istý? Zapíš si 2 vety o tom, čo sa stalo.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ÚLOHA 5 -->
+<section id="uloha5">
+  <div class="uloha projekt">
+    <h2>Úloha 5 — Záverečné zamyslenie (Exit ticket)</h2>
+    <p>Na záver hodiny stručne odpovedz na tieto 3 otázky (stačí 1–2 vety ku každej):</p>
+    <ol>
+      <li>Aký je hlavný rozdiel v toku informácií medzi tradičným Python programom a strojovým učením?</li>
+      <li>Prečo nemá zmysel trénovať ML model na výpočet 23 % DPH, keď ho môžeme napísať v Pythone na jeden riadok?</li>
+      <li>Čo ti experiment v Teachable Machine (alebo príklad so spam filtrom) ukázal o dôležitosti kvality a vyváženosti dát?</li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>
