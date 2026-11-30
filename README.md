@@ -10,8 +10,8 @@
 - časť **Algoritmické myslenie: Postupnosti príkazov**: https://www.viemeinformatiku.sk/cvicenia-algoritmicke-myslenie-zaklady
 
 # 04 Téma - úvod do programovania:
-- [04_01_uvod_jupyter_zadanie.ipynb](https://github.com/danakozakova/SS_PAI_IC/blob/main/04_01_uvod_jupyter_zadanie.ipynb)
-- [04_02_premenne_a_typy_zadanie.ipynb](https://github.com/danakozakova/SS_PAI_IC/blob/main/04_02_premenne_a_typy_zadanie.ipynb)
+- [04_01_uvod_jupyter_zadanie.ipynb](04_01_uvod_jupyter_zadanie.ipynb)
+- [04_02_premenne_a_typy_zadanie.ipynb](04_02_premenne_a_typy_zadanie.ipynb)
 - [04_03_operacie_s_cislami_zadanie.ipynb](04_03_operacie_s_cislami_zadanie.ipynb)
 - [TEST](https://forms.cloud.microsoft/e/WZHY93wGrS)
 
@@ -41,6 +41,9 @@
 - [praktické zadanie A](10_prakticke_ulohy_A_zadanie.ipynb)
 - [praktické zadanie B](10_prakticke_ulohy_B_zadanie.ipynb)
 - [odovzdať zadanie](https://spstv-my.sharepoint.com/:f:/g/personal/dana_kozakova_strednaskolats_sk/IgANIyIHMqN0Rq7PJfJaljhtAUzPaB-kJ8SAvJKvvRlgL6E)
+
+# 11 Téma - úvod do AI:
+- [11_ai_bias_zadanie.html](https://danakozakova.github.io/SS_PAI_IC/11_ai_bias_zadanie.html)
 ------------------
 Formulár pre odkaz na **GITHUB:**
 https://forms.cloud.microsoft/e/TiCGM93Je2
