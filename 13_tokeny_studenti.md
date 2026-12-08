@@ -169,10 +169,4 @@ Nastavenie **effort** určuje, koľko „premýšľania" model do odpovede vlož
 
 ## Kvíz na konci hodiny
 
-Na záver hodiny vyplníš krátky kvíz v **MS Forms** (asi 10 minút). Odkaz alebo QR kód dostaneš od učiteľky.
-
-- **7 otázok**, pri každej vyberáš **jednu** správnu možnosť (A–D).
-- Otázky sú z celej témy: token, písmená v slove *strawberry*, kontextové okno, míňanie tokenov, výber modelu, effort a limity.
-- Pracuj **samostatne**, bez AI a bez pomoci spolužiakov.
-- Výsledok uvidíš po odoslaní, potom si odpovede prejdeme spoločne.
-- Pred kvízom si ešte raz prejdi **Zhrnutie** vyššie.
+📝 **Odkaz na kvíz:** [https://forms.cloud.microsoft/e/KTWAFAnKtZ](https://forms.cloud.microsoft/e/KTWAFAnKtZ)

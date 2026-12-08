@@ -13,3 +13,4 @@
 11_ai_bias_zadanie.html
 12_uvod_ml_zadanie.html
 13_tokeny_studenti.md
+13_tokeny_zadanie.html

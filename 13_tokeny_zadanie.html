@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13 | Tokeny a limity AI — zadania</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
+
+    nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .25rem; padding: .6rem 2rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+    nav strong { color: white; margin-right: .5rem; }
+    nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .3rem .9rem; border-radius: .25rem; }
+    nav a:hover { background: #312e81; color: white; }
+
+    section { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid #e2e8f0; }
+    section:last-child { border-bottom: none; }
+
+    h1 { font-size: 2.2rem; color: #1e1b4b; margin-bottom: .5rem; }
+    h2 { font-size: 1.8rem; color: #312e81; margin-bottom: 1.2rem; padding-bottom: .5rem; border-bottom: 2px solid #e0e7ff; }
+    h3 { font-size: 1.25rem; color: #4338ca; margin: 1.5rem 0 .6rem; }
+    p  { margin-bottom: .85rem; }
+    ul, ol { margin: .5rem 0 .85rem 1.5rem; }
+    li { margin-bottom: .5rem; }
+
+    code { background: #e0e7ff; color: #3730a3; padding: .15rem .5rem; border-radius: .3rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+
+    .info  { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+    .warn  { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+
+    .badge { display: inline-block; background: #312e81; color: white; font-size: .78rem; font-weight: bold; padding: .25rem .75rem; border-radius: 1rem; margin-bottom: 1rem; }
+
+    .uloha  { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 1.15rem 1.5rem; border-radius: 0 .6rem .6rem 0; margin-bottom: 1.5rem; }
+    .uloha h2 { margin: 0 0 .6rem; color: #1e40af; font-size: 1.25rem; border: none; padding: 0; }
+    .uloha p, .uloha li { margin: .35rem 0; color: #1e293b; font-size: .96rem; }
+
+    .projekt { border-left: 4px solid #22c55e; background: #f0fdf4; }
+    .projekt h2 { color: #15803d; }
+
+    .tabulka { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: .9rem; background: white; }
+    .tabulka th { background: #312e81; color: white; padding: .65rem .9rem; text-align: left; }
+    .tabulka td { padding: .65rem .9rem; border-bottom: 1px solid #cbd5e1; vertical-align: top; }
+    .tabulka tr:nth-child(even) td { background: #f8fafc; }
+
+    .zosit {
+      border: 1px dashed #94a3b8;
+      background: white;
+      border-radius: .5rem;
+      padding: .85rem 1.15rem;
+      margin-top: .85rem;
+      font-size: .9rem;
+      color: #475569;
+    }
+    .zosit .hint { font-weight: bold; color: #334155; margin-bottom: .35rem; }
+
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: .6rem;
+      padding: 1rem 1.25rem;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: .9rem;
+      line-height: 1.6;
+      margin: .65rem 0 .85rem;
+      border-left: 4px solid #60a5fa;
+      white-space: pre-wrap;
+    }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .85rem 0; }
+    .karta { background: white; border: 1px solid #cbd5e1; border-radius: .65rem; padding: 1rem 1.2rem; font-size: .93rem; }
+    .karta h3 { margin-top: 0; font-size: 1.05rem; color: #312e81; }
+
+    textarea {
+      width: 100%;
+      font: inherit;
+      font-size: .9rem;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: .45rem;
+      padding: .55rem .75rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    textarea:focus, input:focus {
+      outline: 2px solid #3b82f6;
+      border-color: #3b82f6;
+    }
+
+    .q { display: block; margin: .85rem 0 1rem; }
+    .q > span {
+      display: block;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: .35rem;
+      font-size: .95rem;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.1rem;
+      margin: .35rem 0 .65rem;
+      font-size: .9rem;
+    }
+    .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .submit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .btn {
+      background: #312e81;
+      color: white;
+      border: 0;
+      border-radius: .55rem;
+      padding: .7rem 1.25rem;
+      font: inherit;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1e1b4b; }
+    .btn.ghost {
+      background: white;
+      color: #312e81;
+      border: 1px solid #94a3b8;
+    }
+    .btn.ghost:hover { background: #f1f5f9; }
+    .saved {
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: .8rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+    @media print {
+      nav { position: static; }
+      section { break-inside: avoid-page; padding: 1.25rem 1rem; }
+      .submit { display: none; }
+    }
+    .tok-tab input[type=number] { width: 6rem; font: inherit; font-size: .9rem; padding: .35rem .5rem; border: 1px solid #94a3b8; border-radius: .45rem; }
+    .tok-tab input[type=text], .q input[type=text] { width: 100%; font: inherit; font-size: .9rem; padding: .45rem .7rem; border: 1px solid #94a3b8; border-radius: .45rem; }
+    .stol { font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .88rem; }
+    .kviz { border-left: 4px solid #a855f7; background: #faf5ff; }
+    .kviz h2 { color: #7e22ce; }
+    a.btn { text-decoration: none; display: inline-block; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <strong>PAI · 13 · Zadania</strong>
+  <a href="#tahak">Ťahák</a>
+  <a href="#uloha1">Úloha 1 · Tokenizér</a>
+  <a href="#uloha2">Úloha 2 · Pracovný stôl</a>
+  <a href="#uloha3">Úloha 3 · Výber modelu</a>
+  <a href="#uloha4">Úloha 4 · Exit ticket</a>
+  <a href="#odovzdanie">Odovzdanie</a>
+  <a href="#kviz">Kvíz</a>
+</nav>
+
+<!-- ŤAHÁK -->
+<section id="tahak">
+  <div class="badge">PAI · Téma 13 · I.C</div>
+  <h1>Tokeny a limity AI</h1>
+  <p>Keď rozumieš tokenom, vieš, prečo AI niekedy „zabúda", prečo dlhá konverzácia míňa viac a kedy stačí lacnejší a rýchlejší model. <strong>Nadväzujeme na tému 12:</strong> jazykový model (LLM) sa z veľkého množstva textu naučil hádať, <strong>aký token má nasledovať.</strong></p>
+
+  <div class="info">
+    📝 <strong>Ako pracovať:</strong> Odpovede vypĺňaj priamo do polí na tejto stránke. Na konci klikni na <strong>Stiahnuť odpovede (.txt)</strong> a stiahnutý súbor nahraj podľa pokynov učiteľky. Na záver hodiny vyplníš <a href="#kviz">kvíz v MS Forms</a>.
+  </div>
+
+  <div class="warn">
+    ⚠️ <strong>Pozor:</strong> odpovede sa priebežne ukladajú len v tomto prehliadači na tomto počítači. Pred zatvorením stránky si ich vždy <strong>stiahni</strong>.
+  </div>
+
+  <h2>Stručný ťahák</h2>
+  <div class="grid2">
+    <div class="karta">
+      <h3>Token</h3>
+      <ul>
+        <li>Najmenší dielik textu, s ktorým model pracuje. <strong>Nie je to vždy celé slovo</strong> (časť slova, medzera, interpunkcia, číslo, emoji, časť URL).</li>
+        <li>Slovenčina s diakritikou spotrebuje <strong>viac</strong> tokenov než rovnako dlhý anglický text.</li>
+        <li>Rôzne modely delia rovnaký text inak (majú iné tokenizéry).</li>
+      </ul>
+    </div>
+    <div class="karta">
+      <h3>Kontextové okno = pracovný stôl</h3>
+      <ul>
+        <li>Model naraz vidí len to, čo sa mu <strong>zmestí na stôl</strong>. Keď je stôl plný, staré veci padajú dole.</li>
+        <li>Pri každej novej správe si model <strong>znova načíta celú históriu</strong> aj s prílohami.</li>
+        <li>Na novú tému začni <strong>nové vlákno.</strong></li>
+      </ul>
+    </div>
+    <div class="karta">
+      <h3>Výber modelu</h3>
+      <ul>
+        <li><strong>Ľahký</strong> (napr. Haiku): preklady, prepisy, jednoduché otázky.</li>
+        <li><strong>Vyvážený</strong> (napr. Sonnet): bežné písanie, rozbory, väčšina práce.</li>
+        <li><strong>Silný</strong> (napr. Opus): zložité analýzy a náročné ladenie.</li>
+        <li>Netreba kanón na vrabce.</li>
+      </ul>
+    </div>
+    <div class="karta">
+      <h3>Effort a limity</h3>
+      <ul>
+        <li><strong>Effort</strong> = koľko „premýšľania" model vloží. Viac premýšľania = viac spotreby. Na bežnú prácu stačí <em>medium</em>.</li>
+        <li>Limit sa meria <strong>v tokenoch</strong>, nie v počte správ.</li>
+        <li>Obnovuje sa v <strong>posuvnom okne</strong> od prvej správy, nie o polnoci. Beží aj týždenný strop.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ÚLOHA 1 -->
+<section id="uloha1">
+  <div class="uloha">
+    <h2>Úloha 1 — Tokenizér naživo</h2>
+    <p>Otvor <strong>OpenAI Tokenizer</strong>: <a href="https://platform.openai.com/tokenizer" target="_blank">platform.openai.com/tokenizer</a>. Pred každým textom najprv <strong>tipni</strong>, koľko bude tokenov, a až potom ho vlož do tokenizéra a zapíš skutočný počet.</p>
+
+    <table class="tabulka tok-tab">
+      <thead>
+        <tr>
+          <th style="width: 56%;">Text</th>
+          <th style="width: 22%;">Môj tip</th>
+          <th style="width: 22%;">Skutočnosť</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Ahoj.</code></td>
+          <td><input type="number" min="0" name="u1_r1_tip"></td>
+          <td><input type="number" min="0" name="u1_r1_skut"></td>
+        </tr>
+        <tr>
+          <td><code>Dnes je pekný deň.</code></td>
+          <td><input type="number" min="0" name="u1_r2_tip"></td>
+          <td><input type="number" min="0" name="u1_r2_skut"></td>
+        </tr>
+        <tr>
+          <td><code>Nízkoenergetický.</code></td>
+          <td><input type="number" min="0" name="u1_r3_tip"></td>
+          <td><input type="number" min="0" name="u1_r3_skut"></td>
+        </tr>
+        <tr>
+          <td><code>https://www.priklad.sk/velmi-dlha-adresa?parameter=12345</code></td>
+          <td><input type="number" min="0" name="u1_r4_tip"></td>
+          <td><input type="number" min="0" name="u1_r4_skut"></td>
+        </tr>
+        <tr>
+          <td><code>😀😀😀!!!</code></td>
+          <td><input type="number" min="0" name="u1_r5_tip"></td>
+          <td><input type="number" min="0" name="u1_r5_skut"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="q">
+      <span>Zhoduje sa počet slov s počtom tokenov?</span>
+      <textarea name="u1_slova" rows="2" placeholder="Tvoja odpoveď…"></textarea>
+    </label>
+    <label class="q">
+      <span>Ktorý riadok mal najviac tokenov a prečo?</span>
+      <textarea name="u1_najviac" rows="3" placeholder="Tvoja odpoveď…"></textarea>
+    </label>
+
+    <h3>Slovenčina vs. angličtina</h3>
+    <p>Na stránke <a href="https://tiktokenizer.vercel.app" target="_blank">tiktokenizer.vercel.app</a> porovnaj dve vety s rovnakým významom:</p>
+    <table class="tabulka tok-tab">
+      <thead>
+        <tr><th style="width: 78%;">Veta</th><th style="width: 22%;">Počet tokenov</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>Môj najobľúbenejší predmet je programovanie.</code></td><td><input type="number" min="0" name="u1_sk"></td></tr>
+        <tr><td><code>My favourite subject is programming.</code></td><td><input type="number" min="0" name="u1_en"></td></tr>
+      </tbody>
+    </table>
+    <label class="q">
+      <span>Ktorá veta mala viac tokenov? Prečo si myslíš, že to tak je?</span>
+      <textarea name="u1_sk_en" rows="2" placeholder="Tvoja odpoveď…"></textarea>
+    </label>
+
+    <h3>Most k Pythonu — znaky a tokeny</h3>
+    <p>Reťazec v Pythone je postupnosť <strong>znakov</strong>, preto ich Python spočíta presne. Spusti v Jupyter notebooku:</p>
+    <div class="prompt-box">print(len("strawberry"))
+print("strawberry".count("r"))</div>
+    <div class="grid2">
+      <label class="q" style="margin:0;"><span>Výsledok <code>len("strawberry")</code>:</span><input type="text" name="u1_py_len" placeholder="číslo"></label>
+      <label class="q" style="margin:0;"><span>Výsledok <code>.count("r")</code>:</span><input type="text" name="u1_py_count" placeholder="číslo"></label>
+    </div>
+    <label class="q">
+      <span>Na koľko tokenov rozdelí tokenizér slovo <code>strawberry</code>? Prečo potom jazykový model často zle spočíta písmená r?</span>
+      <textarea name="u1_strawberry" rows="3" placeholder="Tvoja odpoveď…"></textarea>
+    </label>
+    <div class="info">✅ <strong>Návyk:</strong> keď potrebuješ niečo presne spočítať, použi Python, nie odhad jazykového modelu.</div>
+  </div>
+</section>
+
+<!-- ÚLOHA 2 -->
+<section id="uloha2">
+  <div class="uloha">
+    <h2>Úloha 2 — Virtuálny pracovný stôl</h2>
+    <p>Predstav si, že stôl udrží <strong>iba posledné 4 riadky.</strong> Postupne pridávame 8 viet a pri každej novej najstaršia „padá zo stola".</p>
+    <div class="prompt-box stol">1. Používateľ sa volá Jožo.
+2. Chce odpovede po slovensky.
+3. Je v 1. ročníku strednej školy.
+4. Pripravuje sa na test.
+5. Má rád stručné odpovede v bodoch.
+6. Pýta sa, ako si rozvrhnúť opakovanie pred testom.
+7. Chce postup po krokoch.
+8. Odpoveď má mať najviac päť viet.</div>
+
+    <label class="q">
+      <span>Ktoré riadky ostali na stole po pridaní všetkých 8 viet?</span>
+      <input type="text" name="u2_riadky" placeholder="napr. 1, 2, 3, 4">
+    </label>
+    <p>Odpovedz <strong>iba z toho, čo ostalo na stole.</strong> Ak sa to určiť nedá, napíš <em>neviem</em>.</p>
+    <label class="q"><span>Ako sa používateľ volá?</span><input type="text" name="u2_meno"></label>
+    <label class="q"><span>V akom jazyku chce odpoveď?</span><input type="text" name="u2_jazyk"></label>
+    <label class="q"><span>Na čo sa pripravuje / čo sa pýta?</span><input type="text" name="u2_otazka"></label>
+    <label class="q"><span>Aký formát chce odpoveď?</span><input type="text" name="u2_format"></label>
+    <label class="q">
+      <span>Čo z toho už spoľahlivo nevieš určiť? Prečo? Ako by si to pri skutočnom chatbote vyriešil(a)?</span>
+      <textarea name="u2_neviem" rows="3" placeholder="Tvoja odpoveď…"></textarea>
+    </label>
+  </div>
+</section>
+
+<!-- ÚLOHA 3 -->
+<section id="uloha3">
+  <div class="uloha">
+    <h2>Úloha 3 — Netreba kanón na vrabce</h2>
+    <p>Ku každej úlohe vyber, aký model by si použil(a), aby si neminul(a) zbytočne veľa tokenov.</p>
+    <table class="tabulka">
+      <thead>
+        <tr><th style="width: 55%;">Úloha</th><th style="width: 45%;">Model</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Preložiť 10 krátkych e-mailov z angličtiny do slovenčiny.</td>
+          <td><div class="radio-group" style="margin-bottom:0;"><label><input type="radio" name="u3_s1_model" value="ľahký"> ľahký</label><label><input type="radio" name="u3_s1_model" value="vyvážený"> vyvážený</label><label><input type="radio" name="u3_s1_model" value="silný"> silný</label></div></td>
+        </tr>
+        <tr>
+          <td>Napísať sloh / referát na 1 stranu podľa osnovy.</td>
+          <td><div class="radio-group" style="margin-bottom:0;"><label><input type="radio" name="u3_s2_model" value="ľahký"> ľahký</label><label><input type="radio" name="u3_s2_model" value="vyvážený"> vyvážený</label><label><input type="radio" name="u3_s2_model" value="silný"> silný</label></div></td>
+        </tr>
+        <tr>
+          <td>Nájsť chybu v dlhom, zložitom programe, ktorý nikto nevie opraviť.</td>
+          <td><div class="radio-group" style="margin-bottom:0;"><label><input type="radio" name="u3_s3_model" value="ľahký"> ľahký</label><label><input type="radio" name="u3_s3_model" value="vyvážený"> vyvážený</label><label><input type="radio" name="u3_s3_model" value="silný"> silný</label></div></td>
+        </tr>
+        <tr>
+          <td>Zhrnúť článok do 5 bodov.</td>
+          <td><div class="radio-group" style="margin-bottom:0;"><label><input type="radio" name="u3_s4_model" value="ľahký"> ľahký</label><label><input type="radio" name="u3_s4_model" value="vyvážený"> vyvážený</label><label><input type="radio" name="u3_s4_model" value="silný"> silný</label></div></td>
+        </tr>
+        <tr>
+          <td>Rozobrať, prečo sa môj Python program správa inak, než čakám (bežná chyba).</td>
+          <td><div class="radio-group" style="margin-bottom:0;"><label><input type="radio" name="u3_s5_model" value="ľahký"> ľahký</label><label><input type="radio" name="u3_s5_model" value="vyvážený"> vyvážený</label><label><input type="radio" name="u3_s5_model" value="silný"> silný</label></div></td>
+        </tr>
+      </tbody>
+    </table>
+    <label class="q">
+      <span>Pri ktorej úlohe by si zvýšil(a) effort a prečo?</span>
+      <textarea name="u3_effort" rows="2" placeholder="Tvoja odpoveď…"></textarea>
+    </label>
+  </div>
+</section>
+
+<!-- ÚLOHA 4 -->
+<section id="uloha4">
+  <div class="uloha projekt">
+    <h2>Úloha 4 — Záverečné zamyslenie (Exit ticket)</h2>
+    <p>Stručne odpovedz na tieto 3 otázky (stačí 1–2 vety ku každej):</p>
+    <ol>
+      <li>
+        Prečo aj krátke „ďakujem" na konci dlhého chatu s PDF prílohou minie veľa tokenov?
+        <textarea name="u4_q1" rows="3" style="margin-top:.4rem;" placeholder="Tvoja odpoveď…"></textarea>
+      </li>
+      <li>
+        Ráno o 9:00 si minul(a) celý limit. Kedy sa ti uvoľní a čo urobíš nabudúce inak?
+        <textarea name="u4_q2" rows="3" style="margin-top:.4rem;" placeholder="Tvoja odpoveď…"></textarea>
+      </li>
+      <li>
+        Ktorý návyk z dnešnej hodiny začneš používať a prečo?
+        <textarea name="u4_q3" rows="3" style="margin-top:.4rem;" placeholder="Tvoja odpoveď…"></textarea>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ODOVZDANIE -->
+<section id="odovzdanie">
+  <h2>Odovzdanie odpovedí</h2>
+  <div class="karta">
+    <p style="margin:0;">Skontroluj, či máš vyplnené všetky odpovede v Úlohách 1–4. Potom klikni na <strong>Stiahnuť odpovede (.txt)</strong> a súbor nahraj podľa pokynov učiteľky.</p>
+    <div class="submit">
+      <button type="button" class="btn" id="dl">Stiahnuť odpovede (.txt)</button>
+      <button type="button" class="btn ghost" onclick="window.print()">Vytlačiť / PDF</button>
+      <span class="saved" id="saved"></span>
+    </div>
+  </div>
+</section>
+
+<!-- KVÍZ -->
+<section id="kviz">
+  <div class="uloha kviz">
+    <h2>Kvíz na konci hodiny (MS Forms)</h2>
+    <div class="submit">
+      <a class="btn" href="https://forms.cloud.microsoft/e/KTWAFAnKtZ" target="_blank">📝 Otvoriť kvíz v MS Forms</a>
+      <span class="saved">https://forms.cloud.microsoft/e/KTWAFAnKtZ</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const KEY = 'pai-13-tokeny';
+  const fields = () => [...document.querySelectorAll('input[name], textarea[name]')];
+
+  function save() {
+    const data = {};
+    fields().forEach((f) => {
+      if (f.type === 'radio') {
+        if (f.checked) data[f.name] = f.value;
+      } else if (f.type === 'checkbox') {
+        data[f.name] = f.checked;
+      } else {
+        data[f.name] = f.value;
+      }
+    });
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      document.getElementById('saved').textContent =
+        'uložené v prehliadači ' + new Date().toLocaleTimeString('sk-SK');
+    } catch (e) {}
+  }
+
+  function load() {
+    let data = {};
+    try {
+      data = JSON.parse(localStorage.getItem(KEY) || '{}');
+    } catch (e) {}
+    fields().forEach((f) => {
+      if (!(f.name in data)) return;
+      if (f.type === 'radio') {
+        f.checked = data[f.name] === f.value;
+      } else if (f.type === 'checkbox') {
+        f.checked = !!data[f.name];
+      } else {
+        f.value = data[f.name];
+      }
+    });
+  }
+
+  load();
+  document.addEventListener('input', save);
+  document.addEventListener('change', save);
+
+  document.getElementById('dl').addEventListener('click', function () {
+    const val = (name) => {
+      const el = document.querySelector('[name="' + name + '"]');
+      return el ? el.value.trim() : '';
+    };
+    const rad = (name) => {
+      const el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : '';
+    };
+    const v = (name) => val(name) || '—';
+
+    let out =
+      'PAI · 13 Tokeny a limity AI\n' +
+      'Dátum: ' + new Date().toLocaleString('sk-SK') + '\n';
+
+    out += '\n==============================\n';
+    out += 'ÚLOHA 1 — Tokenizér naživo\n';
+    out += '==============================\n';
+    const texty = ['Ahoj.', 'Dnes je pekný deň.', 'Nízkoenergetický.', 'https://www.priklad.sk/velmi-dlha-adresa?parameter=12345', '😀😀😀!!!'];
+    ['r1','r2','r3','r4','r5'].forEach((k, i) => {
+      out += (i + 1) + '. ' + texty[i] + '  ->  tip: ' + v('u1_' + k + '_tip') + ', skutočnosť: ' + v('u1_' + k + '_skut') + '\n';
+    });
+    out += '\nZhoduje sa počet slov s počtom tokenov?\n' + v('u1_slova') + '\n';
+    out += '\nKtorý riadok mal najviac tokenov a prečo?\n' + v('u1_najviac') + '\n';
+    out += '\nSlovenská veta: ' + v('u1_sk') + ' tokenov, anglická veta: ' + v('u1_en') + ' tokenov\n';
+    out += 'Porovnanie:\n' + v('u1_sk_en') + '\n';
+    out += '\nPython: len("strawberry") = ' + v('u1_py_len') + ', .count("r") = ' + v('u1_py_count') + '\n';
+    out += 'Strawberry a tokeny:\n' + v('u1_strawberry') + '\n';
+
+    out += '\n==============================\n';
+    out += 'ÚLOHA 2 — Virtuálny pracovný stôl\n';
+    out += '==============================\n';
+    out += 'Riadky na stole: ' + v('u2_riadky') + '\n';
+    out += 'Meno: ' + v('u2_meno') + '\n';
+    out += 'Jazyk: ' + v('u2_jazyk') + '\n';
+    out += 'Na čo sa pripravuje / čo sa pýta: ' + v('u2_otazka') + '\n';
+    out += 'Formát odpovede: ' + v('u2_format') + '\n';
+    out += '\nČo už nevieš určiť a prečo:\n' + v('u2_neviem') + '\n';
+
+    out += '\n==============================\n';
+    out += 'ÚLOHA 3 — Výber modelu\n';
+    out += '==============================\n';
+    const ulohy = ['Preložiť 10 krátkych e-mailov z angličtiny do slovenčiny.', 'Napísať sloh / referát na 1 stranu podľa osnovy.', 'Nájsť chybu v dlhom, zložitom programe, ktorý nikto nevie opraviť.', 'Zhrnúť článok do 5 bodov.', 'Rozobrať, prečo sa môj Python program správa inak, než čakám (bežná chyba).'];
+    ['s1','s2','s3','s4','s5'].forEach((k, i) => {
+      out += (i + 1) + '. ' + ulohy[i] + '  ->  ' + (rad('u3_' + k + '_model') || '—') + '\n';
+    });
+    out += '\nKedy zvýšiť effort:\n' + v('u3_effort') + '\n';
+
+    out += '\n==============================\n';
+    out += 'ÚLOHA 4 — Záverečné zamyslenie (Exit ticket)\n';
+    out += '==============================\n';
+    out += '\n1. Prečo „ďakujem" na konci dlhého chatu minie veľa tokenov:\n' + v('u4_q1') + '\n';
+    out += '\n2. Kedy sa uvoľní limit a čo urobím inak:\n' + v('u4_q2') + '\n';
+    out += '\n3. Návyk, ktorý začnem používať:\n' + v('u4_q3') + '\n';
+
+    const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'PAI_13_tokeny_odpovede.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+</script>
+</body>
+</html>
