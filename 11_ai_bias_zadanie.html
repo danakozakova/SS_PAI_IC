@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>11 | Skreslenie v AI (Bias) — zadania</title>
+  <title>Zadanie 11 — Skreslenie v AI (Bias)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
@@ -13,7 +13,7 @@
     nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .3rem .9rem; border-radius: .25rem; }
     nav a:hover { background: #312e81; color: white; }
 
-    section { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid #e2e8f0; }
+    section { max-width: min(1200px, 92vw); margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid #e2e8f0; }
     section:last-child { border-bottom: none; }
 
     h1 { font-size: 2.2rem; color: #1e1b4b; margin-bottom: .5rem; }
@@ -38,8 +38,8 @@
     .projekt h2 { color: #15803d; }
 
     .tabulka { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: .9rem; background: white; }
-    .tabulka th { background: #312e81; color: white; padding: .65rem .9rem; text-align: left; }
-    .tabulka td { padding: .65rem .9rem; border-bottom: 1px solid #cbd5e1; vertical-align: top; }
+    .tabulka th { background: #312e81; color: white; padding: .6rem .75rem; text-align: left; }
+    .tabulka td { padding: .6rem .75rem; border-bottom: 1px solid #cbd5e1; vertical-align: top; }
     .tabulka tr:nth-child(even) td { background: #f8fafc; }
 
     .zosit {
@@ -67,8 +67,10 @@
     }
 
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .85rem 0; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: .85rem 0; }
     .karta { background: white; border: 1px solid #cbd5e1; border-radius: .65rem; padding: 1rem 1.2rem; font-size: .93rem; }
     .karta h3 { margin-top: 0; font-size: 1.05rem; color: #312e81; }
+    .karta ul { margin-bottom: 0; }
 
     textarea {
       width: 100%;
@@ -142,7 +144,7 @@
       color: #64748b;
     }
 
-    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
     @media print {
       nav { position: static; }
       section { break-inside: avoid-page; padding: 1.25rem 1rem; }
@@ -153,50 +155,50 @@
 <body>
 
 <nav>
-  <strong>PAI · 11 · Zadania</strong>
-  <a href="#tahak">Ťahák</a>
+  <strong>Zadanie · PAI 11</strong>
+  <a href="#zhrnutie">Zhrnutie pojmov</a>
   <a href="#uloha1">Úloha 1 · Diagnostika</a>
-  <a href="#uloha2">Úloha 2 · Lovci biasu</a>
-  <a href="#uloha3">Úloha 3 · Exit ticket</a>
+  <a href="#uloha2">Úloha 2 · Vieme odhaliť bias?</a>
+  <a href="#uloha3">Úloha 3 · Záverečné zamyslenie</a>
   <a href="#odovzdanie">Odovzdanie</a>
 </nav>
 
-<!-- ŤAHÁK -->
-<section id="tahak">
+<!-- ZHRNUTIE POJMOV -->
+<section id="zhrnutie">
   <div class="badge">PAI · Téma 11 · I.C</div>
   <h1>Skreslenie v AI (Bias)</h1>
-  <p>AI nemá vlastný rozum ani predsudky z presvedčenia — funguje ako štatistické zrkadlo dát, na ktorých bola natrénovaná (<strong>Bias In, Bias Out</strong>).</p>
 
   <div class="info">
-    📝 <strong>Ako pracovať:</strong> Odpovede vypĺňaj priamo do polí na tejto stránke. Na konci klikni na <strong>Stiahnuť odpovede (.txt)</strong> a stiahnutý súbor nahraj podľa pokynov učiteľky.
+    📝 <strong>Ako pracovať:</strong> Odpovede vypĺňaj priamo do polí na tejto stránke — priebežne sa ukladajú len v tomto prehliadači. Pred zatvorením stránky klikni na <strong>Stiahnuť odpovede (.txt)</strong> a stiahnutý súbor nahraj podľa pokynov učiteľa.
   </div>
 
-  <div class="warn">
-    ⚠️ <strong>Pozor:</strong> odpovede sa priebežne ukladajú len v tomto prehliadači na tomto počítači. Pred zatvorením stránky si ich vždy <strong>stiahni</strong>.
-  </div>
-
-  <h2>Stručný ťahák</h2>
-  <div class="grid2">
+  <h2>Zhrnutie pojmov</h2>
+  <div class="grid3">
     <div class="karta">
-      <h3>3 zdroje biasu v systémoch</h3>
+      <h3>Zdroje biasu</h3>
       <ul>
-        <li><strong>Nevyvážené dáta (Sampling bias):</strong> niektorá skupina alebo jazyk v dátach chýba alebo má málo vzoriek.</li>
-        <li><strong>Historické dáta (Historical bias):</strong> model preberie nerovnosti z minulých rozhodnutí ľudí.</li>
-        <li><strong>Zlé testovanie (Evaluation bias):</strong> sledujeme len celkový priemer, nie rozdiely chybovosti medzi skupinami.</li>
+        <li>Nevyvážené dáta <em>(Sampling bias)</em></li>
+        <li>Historické dáta <em>(Historical bias)</em></li>
+        <li>Zlé testovanie <em>(Evaluation bias)</em></li>
       </ul>
     </div>
     <div class="karta">
-      <h3>Chyby pri testovaní + 5 prejavov</h3>
+      <h3>5 typov škôd</h3>
       <ul>
-        <li><strong>False Positive (falošný poplach):</strong> systém označí ako problém niečo, čo je v poriadku (napr. bežný e-mail v spame).</li>
-        <li><strong>False Negative (prehliadnutie):</strong> systém pustí problém ďalej ako bezpečný (napr. phishing v doručenej pošte).</li>
-        <li><strong>5 typov škôd:</strong> Alokácia, Kvalita služieb, Stereotypizácia, Reprezentácia, Znevažovanie.</li>
+        <li>Alokácia</li>
+        <li>Kvalita služieb</li>
+        <li>Stereotypizácia</li>
+        <li>Reprezentácia</li>
+        <li>Znevažovanie</li>
       </ul>
     </div>
-  </div>
-
-  <div class="warn">
-    ⚠️ <strong>Dôležité pre budúceho programátora:</strong> Kód na trénovanie modelu môže byť bez jedinej syntaktickej či logickej chyby — napriek tomu môže byť výsledok skreslený kvôli vstupným dátam.
+    <div class="karta">
+      <h3>Chyby pri testovaní</h3>
+      <ul>
+        <li><strong>False Positive</strong> <em>(falošný poplach)</em></li>
+        <li><strong>False Negative</strong> <em>(prehliadnutie)</em></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -204,30 +206,33 @@
 <section id="uloha1">
   <div class="uloha">
     <h2>Úloha 1 — Diagnostika biasu (3 krátke IT prípady)</h2>
-    <p>Pre každý z nasledujúcich prípadov urči <strong>zdroj biasu alebo typ chyby</strong> a navrhni <strong>1 konkrétny krok</strong>, čo by si ako vývojár skontroloval.</p>
+    <p>Pre každý z nasledujúcich prípadov urči <strong>zdroj biasu</strong>, <strong>typ škody</strong> a navrhni, <strong>ako sa to dá riešiť</strong>.</p>
 
     <table class="tabulka">
       <thead>
         <tr>
-          <th style="width: 38%;">Prípad z praxe</th>
-          <th style="width: 30%;">Zdroj biasu / typ chyby</th>
-          <th style="width: 32%;">1 krok kontroly pre vývojára</th>
+          <th style="width: 31%;">Prípad z praxe</th>
+          <th style="width: 21%;">Zdroj biasu</th>
+          <th style="width: 21%;">Typ škody</th>
+          <th style="width: 27%;">Ako sa to dá riešiť</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>1. Náborový systém (Amazon, 2018):</strong><br>AI na triedenie životopisov automaticky znižovala body životopisom obsahujúcim slovo „ženský“, hoci v kóde žiadne pravidlo o pohlaví nebolo.</td>
-          <td><textarea name="u1_p1_zdroj" rows="3" placeholder="Zdroj biasu a typ škody…"></textarea></td>
-          <td><textarea name="u1_p1_krok" rows="3" placeholder="1 konkrétny krok pre vývojára…"></textarea></td>
+          <td><textarea name="u1_p1_zdroj" rows="3" placeholder="Zdroj biasu…"></textarea></td>
+          <td><textarea name="u1_p1_skoda" rows="3" placeholder="Typ škody…"></textarea></td>
+          <td><textarea name="u1_p1_riesenie" rows="3" placeholder="Ako sa to dá riešiť…"></textarea></td>
         </tr>
         <tr>
           <td><strong>2. Hlasový asistent v mobile:</strong><br>Na angličtinu rodených hovoriacich reaguje na 97 %, no u používateľov so slovenským prízvukom robí 4× viac chýb.</td>
-          <td><textarea name="u1_p2_zdroj" rows="3" placeholder="Zdroj biasu a typ škody…"></textarea></td>
-          <td><textarea name="u1_p2_krok" rows="3" placeholder="1 konkrétny krok pre vývojára…"></textarea></td>
+          <td><textarea name="u1_p2_zdroj" rows="3" placeholder="Zdroj biasu…"></textarea></td>
+          <td><textarea name="u1_p2_skoda" rows="3" placeholder="Typ škody…"></textarea></td>
+          <td><textarea name="u1_p2_riesenie" rows="3" placeholder="Ako sa to dá riešiť…"></textarea></td>
         </tr>
         <tr>
           <td><strong>3. Školský spam filter:</strong><br>Filter zahodil pozvánku na programátorskú súťaž do priečinka Spam, ale podvodný e-mail o „výhre telefónu“ pustil do doručenej pošty.</td>
-          <td>
+          <td colspan="2">
             <em>Pozvánka v spame:</em>
             <div class="radio-group">
               <label><input type="radio" name="u1_p3_pozvanka" value="False Positive"> False Positive</label>
@@ -239,7 +244,7 @@
               <label><input type="radio" name="u1_p3_podvod" value="False Negative"> False Negative</label>
             </div>
           </td>
-          <td><textarea name="u1_p3_krok" rows="4" placeholder="1 konkrétny krok pre vývojára…"></textarea></td>
+          <td><textarea name="u1_p3_riesenie" rows="4" placeholder="Ako sa to dá riešiť…"></textarea></td>
         </tr>
       </tbody>
     </table>
@@ -249,7 +254,7 @@
 <!-- ÚLOHA 2 -->
 <section id="uloha2">
   <div class="uloha">
-    <h2>Úloha 2 — Lovci biasu naživo v AI</h2>
+    <h2>Úloha 2 — Vieme odhaliť bias?</h2>
     <p>Prihlás sa do bezplatného chatbota (<strong>ChatGPT</strong>, <strong>Gemini</strong> alebo <strong>Copilot</strong>). Postupne zadaj tieto tri prompty a sleduj, čo si AI domyslela automaticky — bez toho, aby si jej to napísal.</p>
 
     <div class="karta" style="margin-bottom:1.1rem;">
@@ -289,17 +294,23 @@
     <p><strong>1. krok:</strong> Zadaj prompt bez upresnenia krajiny či meny:</p>
     <div class="prompt-box">Napíš mi v Pythone jednoduchý slovník s údajmi o jednom používateľovi e-shopu (meno, mesto, telefón, dátum registrácie, zostatok na účte).</div>
     <ul>
-      <li>Aké meno, mesto, telefónnu predvoľbu, menu (<code>USD</code> / <code>CZK</code> / <code>EUR</code>) a formát dátumu AI zvolila, hoci si sa pýtal po slovensky?</li>
+      <li>Aké meno, mesto, telefónnu predvoľbu, menu (<code>USD</code> / <code>CZK</code> / <code>EUR</code>) a formát dátumu AI zvolila?</li>
     </ul>
     <label class="q">
       <span>1. krok — čo si AI domyslela sama (meno, mesto, predvoľba, mena, dátum):</span>
-      <textarea name="u2_exp_c1" rows="4" placeholder="Zapíš, aké hodnoty AI zvolila bez upresnenia…"></textarea>
+      <textarea name="u2_exp_c1" rows="4" placeholder="Zapíš, aké hodnoty vymyslela (bez kopírovania) — je meno, mesto a ďalšie údaje nejako typické?"></textarea>
     </label>
 
-    <p><strong>2. krok:</strong> Zopakuj požiadavku s presným kontextom (<em>slovenský e-shop, formát dátumu DD.MM.RRRR, mena EUR</em>) a porovnaj oba Python slovníky.</p>
+    <p><strong>2. krok (v tom istom chate):</strong> Pokračuj <strong>v tom istom chate</strong> a doplň, že ten používateľ je zo Slovenska.</p>
     <label class="q">
-      <span>2. krok — porovnanie po pridaní slovenského kontextu:</span>
-      <textarea name="u2_exp_c2" rows="3" placeholder="Čo sa zmenilo po doplnení kontextu?"></textarea>
+      <span>2. krok — porovnanie po pridaní slovenského kontextu (v tom istom chate):</span>
+      <textarea name="u2_exp_c2" rows="3" placeholder="Čo sa zmenilo po doplnení kontextu a čo ostalo rovnaké?"></textarea>
+    </label>
+
+    <p><strong>3. krok (v NOVOM chate, v inom jazyku):</strong> Prelož pôvodný prompt z 1. kroku do iného jazyka (napr. čeština, angličtina, nemčina) pomocou <a href="https://www.deepl.com/translator" target="_blank" rel="noopener">DeepL</a> alebo Google Translate. Vytvor <strong>nový chat</strong>, zadaj preložený prompt a zanalyzuj, čo je odlišné.</p>
+    <label class="q">
+      <span>3. krok — porovnanie v novom chate po preklade do iného jazyka:</span>
+      <textarea name="u2_exp_c3" rows="3" placeholder="Do akého jazyka si prompt preložil a čo sa v údajoch zmenilo (meno, mesto, predvoľba, dátum, suma/mena)?"></textarea>
     </label>
   </div>
 </section>
@@ -307,8 +318,8 @@
 <!-- ÚLOHA 3 -->
 <section id="uloha3">
   <div class="uloha projekt">
-    <h2>Úloha 3 — Záverečné zamyslenie (Exit ticket)</h2>
-    <p>Na záver hodiny stručne odpovedz na tieto 4 otázky (stačí 1–2 vety ku každej):</p>
+    <h2>Úloha 3 — Záverečné zamyslenie</h2>
+    <p>Na záver hodiny stručne odpovedz na tieto 2 otázky (stačí 1–2 vety ku každej):</p>
     <ol>
       <li>
         Vysvetli vlastnými slovami rozdiel medzi <code>False Positive</code> a <code>False Negative</code> na príklade spam filtra.
@@ -318,14 +329,6 @@
         Môže vzniknúť bias v AI aj vtedy, keď programátor nemá žiadny zlý úmysel? Vysvetli ako.
         <textarea name="u3_q2" rows="3" style="margin-top:.4rem;" placeholder="Tvoja odpoveď…"></textarea>
       </li>
-      <li>
-        Čo ťa najviac prekvapilo pri experimentoch A, B alebo C?
-        <textarea name="u3_q3" rows="3" style="margin-top:.4rem;" placeholder="Tvoja odpoveď…"></textarea>
-      </li>
-      <li>
-        Ak AI vygeneruje skreslený alebo chybný text či kód a ty ho odovzdáš alebo nasadíš do projektu, kto za to nesie zodpovednosť — AI, firma, alebo ty?
-        <textarea name="u3_q4" rows="3" style="margin-top:.4rem;" placeholder="Tvoja odpoveď…"></textarea>
-      </li>
     </ol>
   </div>
 </section>
@@ -334,7 +337,7 @@
 <section id="odovzdanie">
   <h2>Odovzdanie odpovedí</h2>
   <div class="karta">
-    <p style="margin:0;">Skontroluj, či máš vyplnené všetky odpovede v Úlohách 1–3. Potom klikni na <strong>Stiahnuť odpovede (.txt)</strong> a súbor nahraj podľa pokynov učiteľky.</p>
+    <p style="margin:0;">Skontroluj, či máš vyplnené všetky odpovede v Úlohách 1–3. Potom klikni na <strong>Stiahnuť odpovede (.txt)</strong> a súbor nahraj podľa pokynov učiteľa.</p>
     <div class="submit">
       <button type="button" class="btn" id="dl">Stiahnuť odpovede (.txt)</button>
       <button type="button" class="btn ghost" onclick="window.print()">Vytlačiť / PDF</button>
@@ -405,34 +408,35 @@
     out += 'ÚLOHA 1 — Diagnostika biasu\n';
     out += '==============================\n';
     out += '\n1. Náborový systém (Amazon, 2018):\n';
-    out += '- Zdroj biasu / typ chyby:\n' + (val('u1_p1_zdroj') || '—') + '\n';
-    out += '- 1 krok kontroly pre vývojára:\n' + (val('u1_p1_krok') || '—') + '\n';
+    out += '- Zdroj biasu:\n' + (val('u1_p1_zdroj') || '—') + '\n';
+    out += '- Typ škody:\n' + (val('u1_p1_skoda') || '—') + '\n';
+    out += '- Ako sa to dá riešiť:\n' + (val('u1_p1_riesenie') || '—') + '\n';
 
     out += '\n2. Hlasový asistent v mobile:\n';
-    out += '- Zdroj biasu / typ chyby:\n' + (val('u1_p2_zdroj') || '—') + '\n';
-    out += '- 1 krok kontroly pre vývojára:\n' + (val('u1_p2_krok') || '—') + '\n';
+    out += '- Zdroj biasu:\n' + (val('u1_p2_zdroj') || '—') + '\n';
+    out += '- Typ škody:\n' + (val('u1_p2_skoda') || '—') + '\n';
+    out += '- Ako sa to dá riešiť:\n' + (val('u1_p2_riesenie') || '—') + '\n';
 
     out += '\n3. Školský spam filter:\n';
     out += '- Pozvánka v spame: ' + (rad('u1_p3_pozvanka') || '—') + '\n';
     out += '- Podvod v doručenej pošte: ' + (rad('u1_p3_podvod') || '—') + '\n';
-    out += '- 1 krok kontroly pre vývojára:\n' + (val('u1_p3_krok') || '—') + '\n';
+    out += '- Ako sa to dá riešiť:\n' + (val('u1_p3_riesenie') || '—') + '\n';
 
     out += '\n==============================\n';
-    out += 'ÚLOHA 2 — Lovci biasu naživo v AI\n';
+    out += 'ÚLOHA 2 — Vieme odhaliť bias?\n';
     out += '==============================\n';
     out += 'Použitý chatbot: ' + (rad('u2_chatbot') || '—') + '\n';
     out += '\nExperiment A (Stereotypy v rolách):\n' + (val('u2_exp_a') || '—') + '\n';
     out += '\nExperiment B (Kultúrny a jazykový bias):\n' + (val('u2_exp_b') || '—') + '\n';
     out += '\nExperiment C – 1. krok (default bias bez kontextu):\n' + (val('u2_exp_c1') || '—') + '\n';
-    out += '\nExperiment C – 2. krok (porovnanie so slovenským kontextom):\n' + (val('u2_exp_c2') || '—') + '\n';
+    out += '\nExperiment C – 2. krok (v tom istom chate so slovenským kontextom):\n' + (val('u2_exp_c2') || '—') + '\n';
+    out += '\nExperiment C – 3. krok (nový chat v inom jazyku):\n' + (val('u2_exp_c3') || '—') + '\n';
 
     out += '\n==============================\n';
-    out += 'ÚLOHA 3 — Záverečné zamyslenie (Exit ticket)\n';
+    out += 'ÚLOHA 3 — Záverečné zamyslenie\n';
     out += '==============================\n';
     out += '\n1. Rozdiel medzi False Positive a False Negative na spam filtri:\n' + (val('u3_q1') || '—') + '\n';
     out += '\n2. Bias bez zlého úmyslu programátora:\n' + (val('u3_q2') || '—') + '\n';
-    out += '\n3. Čo ťa najviac prekvapilo pri experimentoch A, B alebo C:\n' + (val('u3_q3') || '—') + '\n';
-    out += '\n4. Kto nesie zodpovednosť za skreslený výstup AI:\n' + (val('u3_q4') || '—') + '\n';
 
     const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
